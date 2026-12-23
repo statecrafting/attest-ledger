@@ -448,3 +448,12 @@ key, not authenticated); pass --roots to authenticate its signer`. Stdout and
 exit codes are unchanged, as section 2 requires. The CLI tests pin the note
 for `--anchor` alone and for `--anchor` with `--head`. The 0.2.0 release hold
 is lifted; the release follows section 9.
+
+### 2026-12-23: the lock file leaves four published advisories
+
+`serde_json` moves from 1.0.150 to 1.0.157, the first version without
+RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659.
+`curve25519-dalek`, which Ed25519 verification uses, moves from 5.0.0 to 5.1.0
+for RUSTSEC-2026-0620, an arithmetic fault in its AVX-512 backend. Both stay
+inside the manifests' ranges, so no manifest changes. No verification rule or
+wire form changes.

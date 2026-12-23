@@ -144,12 +144,13 @@
     ],
     "risk": "high",
     "sectionDigests": {
-      "002-pinned-trust-roots-for-anchor-verification": "a7cefbf836a044aabd2ba47748270625af20a17090d703ee1a6ec10ca107be0b",
+      "002-pinned-trust-roots-for-anchor-verification": "08e57c2636a14faf88c89b5bc13e922364e7242d7bfcf27c028dbfeb4b2e9ba7",
       "1-purpose": "6d0db239f3f1067655dacdb1715a402549cc7c3aa04fa812d15db51e7b79c0ec",
       "10-verifier-trust-policy-2026-10-10": "6113e887d924b726d7252f1b8fa7268fa0bc05350715e5e7ef504371255fe18f",
-      "11-decision-entries": "55e786b9e1d99a5695e2ccd095b8a6071a44ed8d136663b9df58e6e133d13d49",
+      "11-decision-entries": "c7620b5fdf0df727831086b202d13e33f1dda1fcf8d7732d37babb6c0955bbca",
       "2-scope-compatibility-and-claimed-units": "44ae68eb65964165c1279e011475846bc2bb88a4cc9973dbdb5e8ddac76aa1c4",
-      "2026-10-10-integrity-only-output-label-conflicts-with-section-5-resolved": "fa14de9ee32cc1c8d0dc5456e6a8b8be2c8aaabd273b7d6131d17d1e47777747",
+      "2026-10-10-integrity-only-output-label-conflicts-with-section-5-resolved": "950853af3abbb6b6523eb9341e6347754febf05b4b49813c66ef62c48173c1d6",
+      "2026-12-23-the-lock-file-leaves-four-published-advisories": "a6d3d2d99584231dba2712b40a453b4e6e7846c4eecc341d0b4304d5bb7d6dfa",
       "3-1-wire-shape": "ca8fb0efe715f075d046ed87a4be80b27265af4f00d090635ec5e138d7f6b78f",
       "3-2-key-id": "6b61868bfe0dc6c094fc6520be22bf71da41b6493eea81e6162fe826cf7435ce",
       "3-3-validity-and-canonical-form": "b2968ea301960d052faac6a993bc65a829aabf72ba1a80656bd9559e0b547d5f",
@@ -193,13 +194,14 @@
       "9. Release boundary",
       "10. Verifier trust policy (2026-10-10)",
       "11. Decision entries",
-      "2026-10-10: \"integrity only\" output label conflicts with section 5 (resolved)"
+      "2026-10-10: \"integrity only\" output label conflicts with section 5 (resolved)",
+      "2026-12-23: the lock file leaves four published advisories"
     ],
     "specPath": "specs/002-pinned-trust-roots/spec.md",
     "status": "approved",
     "summary": "The released anchor verifier checks a chain anchor's Ed25519 signature against the public key the anchor itself carries, so anyone can mint a self-consistent chain. That proves integrity, not authorship. Add a pinned trust-root input: a canonical, digestible set of accepted Ed25519 keys, each with a key id derived from its bytes and an optional chain-id scope, and root-pinned variants of the anchor, anchor-chain and head verifiers that pass only when the anchor's key is pinned, in scope, and produced a signature that verifies under strict Ed25519 rules. Add the matching CLI input and exit code. Existing APIs, hashes, signatures, head commitments and CLI stdout and exit codes are unchanged. Release as an additive 0.2.0.\n",
     "title": "Pinned trust roots for anchor verification"
   },
-  "shardHash": "929b1721d09c6ee99fa870fecb940f1c5e6d6d187c3f546364b8571c426fd9e5",
+  "shardHash": "cac11096945f62815632bd1f85a2f04a7f65f2d57f96164ca5c046fd24cdcd8c",
   "specVersion": "1.11.0"
 }

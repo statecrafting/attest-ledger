@@ -1,5 +1,5 @@
-# Rendered by Statecraft from profile github-actions-rust revision 21
-# (identity 29183723d833fc7b8c332dbac0e83edfb15eafe2ffc50f01c817f89a70785217). A managed file and a member of this
+# Rendered by Statecraft from profile github-actions-rust revision 49
+# (identity 041f78eff1cd5794d5bdc76c38729de217c49cee2599f75d19d9070392a6c7bb). A managed file and a member of this
 # repository's authority set. Called by statecraft-ci.yml only; it declares
 # the two credentials it may use by name (revision 8: the API key when set,
 # else the OAuth token) and is never given `secrets: inherit`.
@@ -19,6 +19,9 @@ on:
       release_candidate:
         description: whether the head ref matches the release branch pattern
         value: ${{ jobs.review.outputs.release_candidate }}
+      answered:
+        description: true when every finding is low and other and answered by a review note for this head (spec 068)
+        value: ${{ jobs.review.outputs.answered }}
 
 permissions:
   contents: read
@@ -35,8 +38,9 @@ jobs:
     outputs:
       result: ${{ steps.review.outputs.result }}
       release_candidate: ${{ steps.review.outputs.release_candidate }}
+      answered: ${{ steps.answered.outputs.answered }}
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -60,10 +64,11 @@ jobs:
           CONTEXT_TOKENS: '200000'
           MAX_CALLS: '4'
           DELETION_CAP: '20000'
-          EXCLUDE: '.statecraft/derived'
+          EXCLUDE: '.derived'
           RELEASE_PATTERN: 'release/*'
           CLAUDE_CLI_VERSION: '2.1.116'
-          PROFILE_IDENTITY: '29183723d833fc7b8c332dbac0e83edfb15eafe2ffc50f01c817f89a70785217'
+          PROFILE_IDENTITY: '041f78eff1cd5794d5bdc76c38729de217c49cee2599f75d19d9070392a6c7bb'
+          REUSE_RECORDED: ${{ github.event.action == 'edited' }}
         run: |
           script="${RUNNER_TEMP}/statecraft-ai-review.sh"
           # Revision 12: only a readable base without the script is the
@@ -81,7 +86,7 @@ jobs:
           bash "$script"
       - name: Upload the evidence record
         if: steps.review.outputs.evidence != ''
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: statecraft-ai-review-${{ github.event.pull_request.head.sha }}
           path: ${{ steps.review.outputs.evidence }}
@@ -101,3 +106,22 @@ jobs:
             exit 0
           fi
           bash "$script" publish-check
+      # Revision 26 (spec 068): whether every finding is low and other and
+      # answered by a review note for this head, read from the pull request's
+      # body now. A base script without the mode answers nothing.
+      - name: Read the review notes
+        id: answered
+        if: steps.review.outputs.result == 'findings'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          EVIDENCE_DIR: ${{ steps.review.outputs.evidence }}
+        run: |
+          script="${RUNNER_TEMP}/statecraft-ai-review.sh"
+          if ! grep -qxF '# statecraft-ai-review: answered' "$script"; then
+            echo "ai-review.sh at the base predates revision 26: no review note is read for this head"
+            exit 0
+          fi
+          bash "$script" answered

@@ -208,8 +208,16 @@ of the change runs. A waiver that covers more than dependency manifests and
 lock files asks for the owner. `governance.owner_signers` is recorded, which
 every revision since 37 requires: a reserved act is then the owner's signature
 over the pull request's head, beside the environment approval.
-The exact spec-spine pin stays `=0.32.0`, and every other recorded parameter,
-required job and product behavior is unchanged.
+The exact pin in `spec-spine.toml` stays `=0.32.0`, and the
+environment record, which still named 0.31.0, now agrees with it. Four required
+jobs are new here, all from revision 22: `supply-chain`, `workflow-lint`,
+`sg-scan` and `secret-scan`. The policy also records the later revisions'
+parameters at their defaults (`freeDisk` false, `runner` `ubuntu-latest`,
+`supplyChain` `cargo`). The AI review now leaves out
+`.derived/`, where this repository keeps its compiled files, and no longer
+`.statecraft/derived/`, which it does not have. Apart from `governance.owner_signers`, no parameter this
+repository declared changes, every job it required stays required, and no product
+behavior changes.
 
 The profile's `workflow-lint` job, new here, reads every workflow, so the ones
 this repository wrote (`ci.yml` and `release.yml`) change with it: each action is pinned to the

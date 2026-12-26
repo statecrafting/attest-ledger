@@ -233,3 +233,16 @@ while the exact pin differs from that, and the policy-isolation guard refuses
 alone, with this entry and the regenerated records, and the profile upgrade
 follows. No managed file changes, and `check` and `lint` pass
 under 0.33.0 with no corpus edit.
+
+## Statecraft profile revision 51 (2026-12-26)
+
+This entry adopts `github-actions-rust` revision 51, from revision 49, rendered
+by the released statecraft-cli 0.4.0 with `env upgrade` and not by hand
+(renderer identity `832b33119b0193d584c5188042b8fa203e8303e9aee2353ce95b60fe66b5b723`,
+plan `setup-upgrade:4b04953e97ceb7e11e9f011447261623505af347d2f3ccf9f76d1b2bc2143263`),
+over the 0.33.0 pin above. Revision 50 also admits an owner's signature over the
+content of a change (statecraft-cli spec 169), so a rebase that keeps the change
+keeps the signature; a signature over one head stays valid. Revision 51 adds
+`review.bump_labels` (statecraft-cli spec 196), which this repository does not
+declare. No recorded parameter changes, every required job stays required, none
+is added, and no product behavior changes.

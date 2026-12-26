@@ -107,7 +107,7 @@
     ],
     "risk": "low",
     "sectionDigests": {
-      "000-attest-ledger-bootstrap": "6bd2cd4054d47bd77e6cd248e5cee33f42326c49e096e105d35bb14c603dfc0b",
+      "000-attest-ledger-bootstrap": "3f8134ee1c9b4afc0f9c14af8140fd15a1d33b19c723a99d37d846b6e79f2d8f",
       "1-purpose": "6606396ef1ee9a69bf4c7b759b8dc9443e5d49a8f8f36ddf8d949e351f3b2386",
       "2-scope": "b0840ff73c6dfcb143a91849e4579ad5466986089857061226ebdb703b4ea530",
       "3-provenance": "7c14234ea31e2e3888e086cc97146716313aa8aa385cb1c7a31ef60e90993edf",
@@ -119,8 +119,9 @@
       "managed-governance-refresh-2026-10-28": "feca4a5ef7cc57cb7f7300c16b31d1f85d21e2712f501044720e83fac53a3297",
       "owner-ratification": "bdb406bda8f9d0b6d42078aa2f2c0632aea510ae90f04b574b17c2d39f2a22dc",
       "revision-29-prerequisites-spec-spine-0-32-0-and-deny-toml-2026-11-26": "f7df5eddbcff075ef340a6731714625ed3b8f495603bf2ecbe8a60a27e9219d0",
-      "spec-spine-0-33-0-ahead-of-profile-revision-51-2026-12-26": "7327108188987f271b6f1d6b985baf36d541debb28809013b0191af61ddbe6c7",
-      "statecraft-profile-revision-49-2026-12-25": "c6b4fa05d21ab4866ad20f65f527f5852b09c3daf06e3f93723eec7e43362b37"
+      "spec-spine-0-33-0-ahead-of-profile-revision-51-2026-12-26": "9d2e4b578146bac6e413f42bd0fbf0f5195413ccb4c5e7420c24e1c9e1d06719",
+      "statecraft-profile-revision-49-2026-12-25": "c6b4fa05d21ab4866ad20f65f527f5852b09c3daf06e3f93723eec7e43362b37",
+      "statecraft-profile-revision-51-2026-12-26": "c35a586b9aaf40aa7caccbed19c6e304a6737d8b89ba019cfe5844adac806a2f"
     },
     "sectionHeadings": [
       "000: attest-ledger bootstrap",
@@ -136,13 +137,14 @@
       "Managed governance refresh (2026-10-28)",
       "Revision 29 prerequisites: spec-spine 0.32.0 and deny.toml (2026-11-26)",
       "Statecraft profile revision 49 (2026-12-25)",
-      "spec-spine 0.33.0 ahead of profile revision 51 (2026-12-26)"
+      "spec-spine 0.33.0 ahead of profile revision 51 (2026-12-26)",
+      "Statecraft profile revision 51 (2026-12-26)"
     ],
     "specPath": "specs/000-attest-ledger-bootstrap/spec.md",
     "status": "approved",
     "summary": "Bootstrap spec for the attest-ledger repository: a three-crate workspace vending a tamper-evident record ledger (append-only, hash-linked, Ed25519-signed) with an independent verifier. Extracted (relicensed Apache-2.0 by the sole copyright holder) from the Open Agentic Platform's crates/policy-kernel (proof_chain.rs and the pure subset of audit.rs). It depends on canonical-keysort-json for reproducible hashing. This spec establishes the workspace skeleton and seeds this repo's own spec corpus, which is governed by the pinned spec-spine library.\n",
     "title": "attest-ledger bootstrap (tamper-evident record ledger)"
   },
-  "shardHash": "d758b23ad3e73cdb90168fe65e5326ec61b6ba80da270fbd2b72662ec2d37cab",
+  "shardHash": "45e8622fcc1125b3f4a9eb36b4eaf05bb2816e752f76006a18795b7bdb19493c",
   "specVersion": "1.11.0"
 }
